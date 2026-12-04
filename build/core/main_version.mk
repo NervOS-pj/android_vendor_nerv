@@ -4,7 +4,15 @@ ADDITIONAL_SYSTEM_PROPERTIES += \
     ro.build.fingerprint=$(BUILD_FINGERPRINT)
 endif
 
-# LineageOS System Version
+# NervOS System Version
+ADDITIONAL_SYSTEM_PROPERTIES += \
+    ro.nerv.version=$(NERVOS_VERSION) \
+    ro.nerv.display.version=$(NERVOS_DISPLAY_VERSION) \
+    ro.nerv.releasetype=$(NERVOS_BUILDTYPE) \
+    ro.nerv.build.version=$(PRODUCT_VERSION_MAJOR).$(PRODUCT_VERSION_MINOR) \
+    ro.nerv.device=$(NERV_BUILD)
+
+# LineageOS System Version (kept: Settings, Updater and other Lineage code read these)
 ADDITIONAL_SYSTEM_PROPERTIES += \
     ro.lineage.version=$(LINEAGE_VERSION) \
     ro.lineage.releasetype=$(LINEAGE_BUILDTYPE) \
