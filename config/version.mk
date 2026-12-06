@@ -53,13 +53,3 @@ LINEAGE_EXTRAVERSION := $(NERVOS_EXTRAVERSION)
 LINEAGE_VERSION_SUFFIX := $(NERVOS_VERSION_SUFFIX)
 LINEAGE_VERSION := $(NERVOS_VERSION)
 LINEAGE_DISPLAY_VERSION := $(NERVOS_DISPLAY_VERSION)
-
-# Expose NervOS properties while keeping legacy LineageOS ones populated
-PRODUCT_SYSTEM_PROPERTIES += \
-    ro.nervos.version=$(NERVOS_VERSION) \
-    ro.nervos.display.version=$(NERVOS_DISPLAY_VERSION) \
-    ro.nervos.releasetype=$(NERVOS_BUILDTYPE) \
-    ro.lineage.version=$(LINEAGE_VERSION) \
-    ro.lineage.display.version=$(LINEAGE_DISPLAY_VERSION) \
-    ro.lineage.releasetype=$(LINEAGE_BUILDTYPE) \
-    ro.modversion=$(NERVOS_VERSION)
