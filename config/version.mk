@@ -1,4 +1,4 @@
-PRODUCT_VERSION_MAJOR = 21
+PRODUCT_VERSION_MAJOR = Magi-1
 PRODUCT_VERSION_MINOR = 0
 
 # NervOS version variables. Lineage's own LINEAGE_* names are kept at the end of this
@@ -6,8 +6,8 @@ PRODUCT_VERSION_MINOR = 0
 # device trees) keeps working. Env names LINEAGE_BUILDTYPE, RELEASE_TYPE,
 # LINEAGE_VERSION_APPEND_TIME_OF_DAY and TARGET_UNOFFICIAL_BUILD_ID are still honoured.
 
-# Device codename (exported by breakfast / lunch wrappers, may be empty)
-NERV_BUILD := $(or $(NERV_BUILD),$(LINEAGE_BUILD))
+# Device codename (exported by breakfast / lunch wrappers, fallback to TARGET_PRODUCT)
+NERV_BUILD := $(or $(NERV_BUILD),$(LINEAGE_BUILD),$(patsubst nerv_%,%,$(patsubst lineage_%,%,$(TARGET_PRODUCT))))
 
 ifneq ($(filter true,$(NERVOS_VERSION_APPEND_TIME_OF_DAY) $(LINEAGE_VERSION_APPEND_TIME_OF_DAY)),)
     NERVOS_BUILD_DATE := $(shell date -u +%Y%m%d_%H%M%S)
